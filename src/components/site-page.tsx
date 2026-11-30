@@ -119,6 +119,7 @@ function PageFooter() {
           <a href="/bhojanshala">Bhojanshala</a>
           <a href="/facilities">Facilities</a>
           <a href="/gallery">Gallery</a>
+          <a href="/about">About us</a>
         </div>
         <div>
           <h3>Visit</h3>
@@ -144,7 +145,9 @@ function PageFooter() {
       </div>
       <div className="footer-bottom section-shell">
         <span>© {new Date().getFullYear()} Suntar Bhavan, Palitana</span>
-        <span>Jai Jinendra</span>
+        <span>
+          <a href="/privacy">Privacy</a> · Jai Jinendra
+        </span>
       </div>
     </footer>
   );
@@ -174,6 +177,62 @@ export function ContactRail() {
         </span>
       </a>
     </aside>
+  );
+}
+
+export function RelatedLinks({
+  title = "Continue planning your Palitana stay",
+  links,
+}: {
+  title?: string;
+  links: Array<{ href: string; label: string; description: string }>;
+}) {
+  return (
+    <section className="related-links" aria-labelledby="related-links-title">
+      <div className="section-shell">
+        <p className="section-kicker">Helpful next steps</p>
+        <h2 id="related-links-title">{title}</h2>
+        <div>
+          {links.map((link) => (
+            <a key={link.href} href={link.href}>
+              <span>
+                <strong>{link.label}</strong>
+                <small>{link.description}</small>
+              </span>
+              <ArrowRight aria-hidden="true" />
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export function QuestionList({
+  title,
+  intro,
+  items,
+}: {
+  title: string;
+  intro?: string;
+  items: Array<{ question: string; answer: string }>;
+}) {
+  return (
+    <section className="question-list" aria-labelledby="question-list-title">
+      <div>
+        <p className="section-kicker">Useful information</p>
+        <h2 id="question-list-title">{title}</h2>
+        {intro ? <p>{intro}</p> : null}
+      </div>
+      <dl>
+        {items.map((item) => (
+          <div key={item.question}>
+            <dt>{item.question}</dt>
+            <dd>{item.answer}</dd>
+          </div>
+        ))}
+      </dl>
+    </section>
   );
 }
 

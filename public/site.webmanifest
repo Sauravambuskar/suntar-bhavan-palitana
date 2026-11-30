@@ -1,7 +1,9 @@
 {
   "name": "Suntar Bhavan, Palitana",
   "short_name": "Suntar Bhavan",
-  "description": "Jain dharamshala near Taleti in Palitana.",
+  "description": "Jain dharamshala near Taleti in Palitana with rooms, Bhojanshala, temple and pilgrim facilities.",
+  "lang": "en-IN",
+  "dir": "ltr",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#fffaf4",

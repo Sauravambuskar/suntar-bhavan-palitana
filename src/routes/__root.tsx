@@ -79,6 +79,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "theme-color", content: "#6f1d2b" },
+      { name: "format-detection", content: "telephone=yes" },
     ],
     links: [
       { rel: "preconnect", href: "https://fonts.googleapis.com" },

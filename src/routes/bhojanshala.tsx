@@ -1,15 +1,15 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Clock3, HeartHandshake, Leaf, UtensilsCrossed } from "lucide-react";
 
-import { PageShell, photo } from "@/components/site-page";
-import { breadcrumbSchema, seoHead } from "@/lib/seo";
+import { PageShell, QuestionList, RelatedLinks, photo } from "@/components/site-page";
+import { breadcrumbSchema, seoHead, webPageSchema } from "@/lib/seo";
 
 export const Route = createFileRoute("/bhojanshala")({
   head: () => ({
     ...seoHead({
       title: "Jain Bhojanshala in Palitana | Suntar Bhavan",
       description:
-        "Fresh satvik Jain meals for yatris, served at fixed Navkarshi, lunch and Chovihar timings at Suntar Bhavan in Palitana.",
+        "Plan Navkarshi, lunch and Chovihar at Suntar Bhavan's Jain Bhojanshala near Taleti, Palitana. Check current meal service before your visit.",
       path: "/bhojanshala",
     }),
     scripts: [
@@ -20,6 +20,17 @@ export const Route = createFileRoute("/bhojanshala")({
             { name: "Home", path: "/" },
             { name: "Jain Bhojanshala", path: "/bhojanshala" },
           ]),
+        ),
+      },
+      {
+        type: "application/ld+json",
+        children: JSON.stringify(
+          webPageSchema({
+            title: "Jain Bhojanshala in Palitana | Suntar Bhavan",
+            description:
+              "Fresh satvik Jain meals at scheduled Navkarshi, lunch and Chovihar timings for yatris in Palitana.",
+            path: "/bhojanshala",
+          }),
         ),
       },
     ],
@@ -76,7 +87,81 @@ function BhojanshalaPage() {
             <p>A welcoming dining space for yatris and families.</p>
           </article>
         </div>
+        <div className="page-copy-grid">
+          <article>
+            <h2>Meal planning for yatris</h2>
+            <p>
+              The Bhojanshala follows fixed service windows so meals can align with Jain practice
+              and the rhythm of a Palitana yatra. Arrive within the stated time and check the day's
+              service with the team, particularly when your arrival is close to the end of a meal
+              period.
+            </p>
+          </article>
+          <article>
+            <h2>Check current availability</h2>
+            <p>
+              Timings and meal availability may change with the season, local observance or the
+              number of yatris staying at the property. Please confirm the current Navkarshi, lunch
+              and Chovihar arrangements directly before relying on them for your travel day.
+            </p>
+          </article>
+        </div>
+        <QuestionList
+          title="Questions about the Jain Bhojanshala"
+          intro="Use these published timings as a planning guide and confirm the day's service directly."
+          items={[
+            {
+              question: "What meals are listed at the Bhojanshala?",
+              answer:
+                "The published schedule includes Navkarshi, lunch and Chovihar for yatris staying in Palitana.",
+            },
+            {
+              question: "What are the current published timings?",
+              answer:
+                "Navkarshi is listed up to 9:15 AM, lunch from 12:00 PM to 1:15 PM, and Chovihar from 5:00 PM until sunset.",
+            },
+            {
+              question: "Is the food prepared according to Jain principles?",
+              answer:
+                "Yes. The Bhojanshala serves simple satvik food prepared in keeping with Jain dietary principles.",
+            },
+            {
+              question: "Is there a contribution for meals?",
+              answer:
+                "Meals are offered for a nominal per-plate contribution. Ask the team for the current amount when you arrive or enquire.",
+            },
+            {
+              question: "Can meal timings change?",
+              answer:
+                "Yes. Service may vary with the season, local observance or current availability, and Chovihar naturally follows sunset.",
+            },
+            {
+              question: "How should I confirm meal service?",
+              answer:
+                "Use the verified phone or WhatsApp contact before travel, especially if you will arrive close to the end of a meal period.",
+            },
+          ]}
+        />
       </section>
+      <RelatedLinks
+        links={[
+          {
+            href: "/rooms",
+            label: "Choose your room",
+            description: "Compare AC and non-AC accommodation near Taleti.",
+          },
+          {
+            href: "/facilities",
+            label: "Review all facilities",
+            description: "See the temple, parking and pilgrim-friendly amenities.",
+          },
+          {
+            href: "/visit",
+            label: "Confirm meals and your stay",
+            description: "Call or WhatsApp Suntar Bhavan using verified details.",
+          },
+        ]}
+      />
     </PageShell>
   );
 }

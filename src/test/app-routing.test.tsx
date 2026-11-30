@@ -10,7 +10,16 @@ describe("App routing", () => {
   it("matches every public page instead of falling back to not found", () => {
     const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
 
-    for (const path of ["/", "/rooms", "/bhojanshala", "/facilities", "/gallery", "/visit"]) {
+    for (const path of [
+      "/",
+      "/rooms",
+      "/bhojanshala",
+      "/facilities",
+      "/gallery",
+      "/visit",
+      "/about",
+      "/privacy",
+    ]) {
       const matches = router.matchRoutes(path);
       expect(matches.at(-1)?.routeId).not.toBe(rootRouteId);
     }

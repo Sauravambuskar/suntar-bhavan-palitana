@@ -34,7 +34,7 @@ import {
   phoneHref,
   whatsappHref,
 } from "@/components/site-page";
-import { seoHead, siteUrl } from "@/lib/seo";
+import { businessId, seoHead, siteUrl, webPageSchema, websiteId } from "@/lib/seo";
 
 const photo = (number: number) => `/images/suntar-photo-${number}.jpg`;
 
@@ -43,7 +43,7 @@ export const Route = createFileRoute("/")({
     ...seoHead({
       title: "Jain Dharamshala in Palitana | Suntar Bhavan",
       description:
-        "Peaceful Jain dharamshala near Taleti, Palitana with AC and non-AC rooms, Jain Bhojanshala, temple, parking and direct booking assistance.",
+        "Stay at Suntar Bhavan, a Jain dharamshala near Taleti, Palitana with AC and non-AC rooms, Bhojanshala, temple and parking. Enquire directly.",
       path: "/",
     }),
     scripts: [
@@ -54,13 +54,15 @@ export const Route = createFileRoute("/")({
           "@graph": [
             {
               "@type": ["LodgingBusiness", "LocalBusiness"],
-              "@id": `${siteUrl}/#lodging`,
+              "@id": businessId,
               name: "Suntar Bhavan",
+              alternateName: ["Suntar Bhavan Palitana", "સુંતર ભવન, પાલીતાણા"],
               url: siteUrl,
               image: `${siteUrl}/images/suntar-photo-3.jpg`,
               logo: `${siteUrl}/images/suntar-bhavan-mark.png`,
               description:
                 "A peaceful Jain dharamshala offering rooms, Jain meals and pilgrim-friendly facilities near Taleti in Palitana.",
+              mainEntityOfPage: `${siteUrl}/`,
               foundingDate: "2021",
               telephone: "+91-92824-52502",
               email: "sk6539985@gmail.com",
@@ -73,6 +75,13 @@ export const Route = createFileRoute("/")({
                 addressRegion: "Gujarat",
                 postalCode: "364270",
                 addressCountry: "IN",
+              },
+              hasMap:
+                "https://www.google.com/maps/search/?api=1&query=Hastgiri+Road+Taleti+Palitana+Gujarat+364270",
+              areaServed: {
+                "@type": "City",
+                name: "Palitana",
+                containedInPlace: { "@type": "State", name: "Gujarat" },
               },
               amenityFeature: [
                 "AC and non-AC rooms",
@@ -87,18 +96,30 @@ export const Route = createFileRoute("/")({
                 telephone: "+91-92824-52502",
                 contactType: "reservations",
                 availableLanguage: ["English", "Hindi", "Gujarati"],
+                url: `${siteUrl}/visit`,
               },
             },
             {
               "@type": "WebSite",
-              "@id": `${siteUrl}/#website`,
+              "@id": websiteId,
               url: siteUrl,
               name: "Suntar Bhavan",
               inLanguage: "en-IN",
-              publisher: { "@id": `${siteUrl}/#lodging` },
+              publisher: { "@id": businessId },
             },
           ],
         }),
+      },
+      {
+        type: "application/ld+json",
+        children: JSON.stringify(
+          webPageSchema({
+            title: "Jain Dharamshala in Palitana | Suntar Bhavan",
+            description:
+              "Suntar Bhavan is a Jain dharamshala near Taleti in Palitana with rooms, Jain meals and pilgrim-friendly facilities.",
+            path: "/",
+          }),
+        ),
       },
     ],
   }),
@@ -394,6 +415,33 @@ function Index() {
         </div>
       </section>
 
+      <section className="local-intro-section">
+        <div className="section-shell local-intro-grid">
+          <div>
+            <p className="section-kicker">Stay near Taleti</p>
+            <h2>A practical base for your Shatrunjaya yatra.</h2>
+          </div>
+          <div className="prose-copy">
+            <p>
+              Suntar Bhavan is a Jain dharamshala on Hastgiri Road near Taleti in Palitana, Gujarat.
+              The location is suited to yatris planning an early start for Shatrunjaya darshan and
+              to families who want rooms, Jain meals and essential facilities in one peaceful place.
+            </p>
+            <p>
+              Choose between <a href="/rooms">AC and non-AC rooms in Palitana</a>, check the current{" "}
+              <a href="/bhojanshala">Navkarshi, lunch and Chovihar timings</a>, and review the{" "}
+              <a href="/facilities">facilities available for pilgrims</a>. Availability can change
+              during busy yatra and festival periods, so please call or WhatsApp before travelling.
+            </p>
+            <p>
+              For the verified phone number, address and map, use our
+              <a href="/visit"> Suntar Bhavan contact and directions page</a>. Direct confirmation
+              helps you plan your stay safely and avoids unverified third-party payment requests.
+            </p>
+          </div>
+        </div>
+      </section>
+
       <section id="rooms" className="rooms-section">
         <div className="section-shell">
           <div className="section-heading split-heading">
@@ -617,6 +665,7 @@ function Index() {
             <a href="/bhojanshala">Bhojanshala</a>
             <a href="/facilities">Facilities</a>
             <a href="/gallery">Gallery</a>
+            <a href="/about">About us</a>
           </div>
           <div>
             <h3>Visit</h3>
@@ -642,7 +691,9 @@ function Index() {
         </div>
         <div className="footer-bottom section-shell">
           <span>© {new Date().getFullYear()} Suntar Bhavan, Palitana</span>
-          <span>Jai Jinendra</span>
+          <span>
+            <a href="/privacy">Privacy</a> · Jai Jinendra
+          </span>
         </div>
       </footer>
 

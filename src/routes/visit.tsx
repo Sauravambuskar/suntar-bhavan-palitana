@@ -3,6 +3,8 @@ import { ArrowRight, Mail, MapPin, MessageCircle, Phone, ShieldCheck } from "luc
 
 import {
   PageShell,
+  QuestionList,
+  RelatedLinks,
   emailAddress,
   emailHref,
   mapsEmbedHref,
@@ -12,14 +14,14 @@ import {
   photo,
   whatsappHref,
 } from "@/components/site-page";
-import { breadcrumbSchema, seoHead } from "@/lib/seo";
+import { breadcrumbSchema, seoHead, webPageSchema } from "@/lib/seo";
 
 export const Route = createFileRoute("/visit")({
   head: () => ({
     ...seoHead({
       title: "Suntar Bhavan Address & Contact | Palitana",
       description:
-        "Find Suntar Bhavan on Hastgiri Road near Taleti, Palitana. Get directions and contact us directly by phone, email or WhatsApp.",
+        "Find Suntar Bhavan on Hastgiri Road near Taleti, Palitana. Open the map or use the verified phone, email and WhatsApp to enquire directly.",
       path: "/visit",
     }),
     scripts: [
@@ -30,6 +32,18 @@ export const Route = createFileRoute("/visit")({
             { name: "Home", path: "/" },
             { name: "Visit & Contact", path: "/visit" },
           ]),
+        ),
+      },
+      {
+        type: "application/ld+json",
+        children: JSON.stringify(
+          webPageSchema({
+            title: "Suntar Bhavan Address & Contact | Palitana",
+            description:
+              "Verified address, map, phone, email and WhatsApp contact details for Suntar Bhavan in Palitana.",
+            path: "/visit",
+            type: "ContactPage",
+          }),
         ),
       },
     ],
@@ -104,6 +118,72 @@ function VisitPage() {
           </div>
         </div>
       </section>
+      <section className="visit-planning section-shell" aria-labelledby="arrival-title">
+        <div>
+          <p className="section-kicker">Before you arrive</p>
+          <h2 id="arrival-title">Plan a smoother arrival in Palitana.</h2>
+        </div>
+        <div className="prose-copy">
+          <p>
+            Suntar Bhavan is located on Hastgiri Road near Taleti, Palitana, Gujarat 364270. Use the
+            map above for the latest route from your starting point and share the full address with
+            your driver. If you are arriving early or with a group, contact the property in advance
+            so the team knows when to expect you.
+          </p>
+          <p>
+            When enquiring, mention your travel dates, number of yatris and whether you prefer an AC
+            or non-AC room. You can also ask about the current Jain Bhojanshala service for your
+            arrival day. Confirm all details using the phone number, email or WhatsApp link shown on
+            this website.
+          </p>
+        </div>
+      </section>
+      <section className="section-shell visit-questions">
+        <QuestionList
+          title="Contact and arrival questions"
+          items={[
+            {
+              question: "Where is Suntar Bhavan in Palitana?",
+              answer:
+                "The official address is Hastgiri Road, Taleti, Palitana, Gujarat 364270, India.",
+            },
+            {
+              question: "What is the verified phone number?",
+              answer:
+                "The direct phone and WhatsApp number published by Suntar Bhavan is +91 92824 52502.",
+            },
+            {
+              question: "Can I use Google Maps for directions?",
+              answer:
+                "Yes. Open the map link on this page to request a route from your current location to Hastgiri Road, Taleti.",
+            },
+            {
+              question: "What should I include in an enquiry?",
+              answer:
+                "Share your dates, number of yatris, room preference and expected arrival time so the team can respond clearly.",
+            },
+          ]}
+        />
+      </section>
+      <RelatedLinks
+        links={[
+          {
+            href: "/rooms",
+            label: "Compare room options",
+            description: "Choose between AC and non-AC accommodation.",
+          },
+          {
+            href: "/bhojanshala",
+            label: "Plan Jain meal timings",
+            description: "Review Navkarshi, lunch and Chovihar information.",
+          },
+          {
+            href: "/gallery",
+            label: "See the property",
+            description: "View rooms and shared spaces before travelling.",
+          },
+        ]}
+      />
     </PageShell>
   );
 }
