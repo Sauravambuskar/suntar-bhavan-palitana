@@ -2,7 +2,40 @@ import { createFileRoute } from "@tanstack/react-router";
 import { Bath, Droplets, Fan, MessageCircle, ShieldCheck, Sparkles } from "lucide-react";
 
 import { PageShell, QuestionList, RelatedLinks, photo, whatsappHref } from "@/components/site-page";
-import { breadcrumbSchema, seoHead, webPageSchema } from "@/lib/seo";
+import { breadcrumbSchema, faqSchema, seoHead, webPageSchema } from "@/lib/seo";
+
+const roomsFaq = [
+  {
+    question: "Are both AC and non-AC rooms available?",
+    answer:
+      "Yes. Suntar Bhavan offers a standard non-AC category and a deluxe air-conditioned category. Ask which category is available for your travel dates.",
+  },
+  {
+    question: "Do the rooms have attached bathrooms?",
+    answer:
+      "Yes. Both room categories shown on this website include a private attached bathroom for guest convenience.",
+  },
+  {
+    question: "Is hot and cold water available?",
+    answer:
+      "Hot and cold water access is included among the room facilities. Confirm any time-specific requirement when you enquire.",
+  },
+  {
+    question: "Can families and sanghs enquire?",
+    answer:
+      "Yes. Individuals, families and sanghs can enquire directly. Share the total number of yatris so the team can explain the suitable current arrangement.",
+  },
+  {
+    question: "How do I check room availability?",
+    answer:
+      "Call or send a WhatsApp enquiry using the verified details on this website. Include your arrival date, stay length, guest count and room preference.",
+  },
+  {
+    question: "Should I send an advance payment to a third party?",
+    answer:
+      "No. Confirm directly with Suntar Bhavan and do not send money to an unverified number or account. This website does not collect online payments.",
+  },
+];
 
 export const Route = createFileRoute("/rooms")({
   head: () => ({
@@ -32,6 +65,10 @@ export const Route = createFileRoute("/rooms")({
             path: "/rooms",
           }),
         ),
+      },
+      {
+        type: "application/ld+json",
+        children: JSON.stringify(faqSchema(roomsFaq)),
       },
     ],
   }),
@@ -120,11 +157,21 @@ function RoomsPage() {
             </p>
           </article>
           <article>
+            <h2>Rooms near Shatrunjaya for every budget</h2>
+            <p>
+              Whether you are looking for affordable non-AC accommodation or a comfortable
+              air-conditioned room near Shatrunjaya temple, Suntar Bhavan provides clean options
+              suited to Jain pilgrims. The dharamshala is located on Hastgiri Road near Taleti in
+              Palitana, Gujarat — convenient for early morning darshan.
+            </p>
+          </article>
+          <article>
             <h2>Confirm before you travel</h2>
             <p>
-              Room availability can vary, especially around important Jain yatra dates. When you
-              enquire, share your arrival date, number of guests and preferred room category. Ask
-              the team to confirm the current arrangement directly before making travel plans.
+              Room availability can vary, especially during Paryushan, Chaturmas, Kartik Purnima
+              and other busy Jain yatra periods. When you enquire, share your arrival date, number
+              of guests and preferred room category. Ask the team to confirm the current
+              arrangement directly before making travel plans.
             </p>
           </article>
         </div>
@@ -144,38 +191,7 @@ function RoomsPage() {
         <QuestionList
           title="Questions about rooms at Suntar Bhavan"
           intro="Clear details help you choose the right room before travelling to Palitana."
-          items={[
-            {
-              question: "Are both AC and non-AC rooms available?",
-              answer:
-                "Yes. Suntar Bhavan offers a standard non-AC category and a deluxe air-conditioned category. Ask which category is available for your travel dates.",
-            },
-            {
-              question: "Do the rooms have attached bathrooms?",
-              answer:
-                "Yes. Both room categories shown on this website include a private attached bathroom for guest convenience.",
-            },
-            {
-              question: "Is hot and cold water available?",
-              answer:
-                "Hot and cold water access is included among the room facilities. Confirm any time-specific requirement when you enquire.",
-            },
-            {
-              question: "Can families and sanghs enquire?",
-              answer:
-                "Yes. Individuals, families and sanghs can enquire directly. Share the total number of yatris so the team can explain the suitable current arrangement.",
-            },
-            {
-              question: "How do I check room availability?",
-              answer:
-                "Call or send a WhatsApp enquiry using the verified details on this website. Include your arrival date, stay length, guest count and room preference.",
-            },
-            {
-              question: "Should I send an advance payment to a third party?",
-              answer:
-                "No. Confirm directly with Suntar Bhavan and do not send money to an unverified number or account. This website does not collect online payments.",
-            },
-          ]}
+          items={roomsFaq}
         />
       </section>
       <RelatedLinks

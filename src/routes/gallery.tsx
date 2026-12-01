@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 
 import { PageShell, RelatedLinks, photo } from "@/components/site-page";
-import { breadcrumbSchema, seoHead, webPageSchema } from "@/lib/seo";
+import { breadcrumbSchema, imageGallerySchema, seoHead, webPageSchema } from "@/lib/seo";
 
 export const Route = createFileRoute("/gallery")({
   head: () => ({
@@ -31,6 +31,22 @@ export const Route = createFileRoute("/gallery")({
             path: "/gallery",
             type: "CollectionPage",
           }),
+        ),
+      },
+      {
+        type: "application/ld+json",
+        children: JSON.stringify(
+          imageGallerySchema([
+            { src: "/images/suntar-photo-10.jpg", caption: "Suntar Bhavan courtyard and gathering space" },
+            { src: "/images/suntar-photo-2.jpg", caption: "Standard non-air-conditioned guest room" },
+            { src: "/images/suntar-photo-4.jpg", caption: "Deluxe air-conditioned guest room" },
+            { src: "/images/suntar-photo-6.jpg", caption: "Jain Bhojanshala dining area" },
+            { src: "/images/suntar-photo-8.jpg", caption: "Indoor common area at Suntar Bhavan" },
+            { src: "/images/suntar-photo-9.jpg", caption: "Pilgrim gathering space at Suntar Bhavan" },
+            { src: "/images/suntar-photo-1.jpg", caption: "Suntar Bhavan exterior and entrance" },
+            { src: "/images/suntar-photo-5.jpg", caption: "Indoor seating area for guests" },
+            { src: "/images/suntar-photo-7.jpg", caption: "Open courtyard at Suntar Bhavan" },
+          ]),
         ),
       },
     ],

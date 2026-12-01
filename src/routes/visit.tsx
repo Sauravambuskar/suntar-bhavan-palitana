@@ -14,7 +14,30 @@ import {
   photo,
   whatsappHref,
 } from "@/components/site-page";
-import { breadcrumbSchema, seoHead, webPageSchema } from "@/lib/seo";
+import { breadcrumbSchema, faqSchema, seoHead, webPageSchema } from "@/lib/seo";
+
+const visitFaq = [
+  {
+    question: "Where is Suntar Bhavan in Palitana?",
+    answer:
+      "The official address is Hastgiri Road, Taleti, Palitana, Gujarat 364270, India.",
+  },
+  {
+    question: "What is the verified phone number?",
+    answer:
+      "The direct phone and WhatsApp number published by Suntar Bhavan is +91 92824 52502.",
+  },
+  {
+    question: "Can I use Google Maps for directions?",
+    answer:
+      "Yes. Open the map link on this page to request a route from your current location to Hastgiri Road, Taleti.",
+  },
+  {
+    question: "What should I include in an enquiry?",
+    answer:
+      "Share your dates, number of yatris, room preference and expected arrival time so the team can respond clearly.",
+  },
+];
 
 export const Route = createFileRoute("/visit")({
   head: () => ({
@@ -45,6 +68,10 @@ export const Route = createFileRoute("/visit")({
             type: "ContactPage",
           }),
         ),
+      },
+      {
+        type: "application/ld+json",
+        children: JSON.stringify(faqSchema(visitFaq)),
       },
     ],
   }),
@@ -136,33 +163,19 @@ function VisitPage() {
             arrival day. Confirm all details using the phone number, email or WhatsApp link shown on
             this website.
           </p>
+          <p>
+            Palitana is well connected by road from Ahmedabad (about 215 km), Bhavnagar (50 km)
+            and other cities in Gujarat. The nearest railway station is Palitana Junction. If you
+            are arriving by train or bus, share your expected arrival time with the Suntar Bhavan
+            team. During Paryushan, Chaturmas and other busy Jain festival periods, confirming your
+            dharamshala stay in advance is essential as rooms in Palitana fill quickly.
+          </p>
         </div>
       </section>
       <section className="section-shell visit-questions">
         <QuestionList
           title="Contact and arrival questions"
-          items={[
-            {
-              question: "Where is Suntar Bhavan in Palitana?",
-              answer:
-                "The official address is Hastgiri Road, Taleti, Palitana, Gujarat 364270, India.",
-            },
-            {
-              question: "What is the verified phone number?",
-              answer:
-                "The direct phone and WhatsApp number published by Suntar Bhavan is +91 92824 52502.",
-            },
-            {
-              question: "Can I use Google Maps for directions?",
-              answer:
-                "Yes. Open the map link on this page to request a route from your current location to Hastgiri Road, Taleti.",
-            },
-            {
-              question: "What should I include in an enquiry?",
-              answer:
-                "Share your dates, number of yatris, room preference and expected arrival time so the team can respond clearly.",
-            },
-          ]}
+          items={visitFaq}
         />
       </section>
       <RelatedLinks

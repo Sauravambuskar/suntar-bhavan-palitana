@@ -11,7 +11,40 @@ import {
 } from "lucide-react";
 
 import { PageShell, QuestionList, RelatedLinks, photo } from "@/components/site-page";
-import { breadcrumbSchema, seoHead, webPageSchema } from "@/lib/seo";
+import { breadcrumbSchema, faqSchema, seoHead, webPageSchema } from "@/lib/seo";
+
+const facilitiesFaq = [
+  {
+    question: "Does Suntar Bhavan have parking?",
+    answer:
+      "Yes. Free parking is listed among the property facilities for guests arriving by road.",
+  },
+  {
+    question: "Is there a temple at the property?",
+    answer:
+      "Yes. A quiet temple space is available for prayer and reflection during your stay.",
+  },
+  {
+    question: "Are bathrooms attached to the rooms?",
+    answer:
+      "Yes. The standard non-AC and deluxe AC room categories shown on the website both include attached bathrooms.",
+  },
+  {
+    question: "Is hot and cold water available?",
+    answer:
+      "Yes. Guests have access to hot and cold water. Contact the property if you have a specific timing or accessibility need.",
+  },
+  {
+    question: "Is luggage assistance offered?",
+    answer:
+      "Yes. Luggage assistance is available to help yatris when arriving at or departing from Suntar Bhavan.",
+  },
+  {
+    question: "Can a sangh discuss group requirements?",
+    answer:
+      "Yes. Share your dates, expected group size and room requirements in advance so the team can explain current availability.",
+  },
+];
 
 export const Route = createFileRoute("/facilities")({
   head: () => ({
@@ -41,6 +74,10 @@ export const Route = createFileRoute("/facilities")({
             path: "/facilities",
           }),
         ),
+      },
+      {
+        type: "application/ld+json",
+        children: JSON.stringify(faqSchema(facilitiesFaq)),
       },
     ],
   }),
@@ -101,38 +138,7 @@ function FacilitiesPage() {
         <QuestionList
           title="Facilities yatris often ask about"
           intro="The main amenities are listed here so families and groups can plan before arrival."
-          items={[
-            {
-              question: "Does Suntar Bhavan have parking?",
-              answer:
-                "Yes. Free parking is listed among the property facilities for guests arriving by road.",
-            },
-            {
-              question: "Is there a temple at the property?",
-              answer:
-                "Yes. A quiet temple space is available for prayer and reflection during your stay.",
-            },
-            {
-              question: "Are bathrooms attached to the rooms?",
-              answer:
-                "Yes. The standard non-AC and deluxe AC room categories shown on the website both include attached bathrooms.",
-            },
-            {
-              question: "Is hot and cold water available?",
-              answer:
-                "Yes. Guests have access to hot and cold water. Contact the property if you have a specific timing or accessibility need.",
-            },
-            {
-              question: "Is luggage assistance offered?",
-              answer:
-                "Yes. Luggage assistance is available to help yatris when arriving at or departing from Suntar Bhavan.",
-            },
-            {
-              question: "Can a sangh discuss group requirements?",
-              answer:
-                "Yes. Share your dates, expected group size and room requirements in advance so the team can explain current availability.",
-            },
-          ]}
+          items={facilitiesFaq}
         />
       </section>
       <RelatedLinks

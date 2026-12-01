@@ -26,6 +26,7 @@ import { useEffect, useRef, useState } from "react";
 
 import {
   ContactRail,
+  QuestionList,
   emailAddress,
   emailHref,
   mapsEmbedHref,
@@ -34,9 +35,52 @@ import {
   phoneHref,
   whatsappHref,
 } from "@/components/site-page";
-import { businessId, seoHead, siteUrl, webPageSchema, websiteId } from "@/lib/seo";
+import { businessId, faqSchema, seoHead, siteUrl, webPageSchema, websiteId } from "@/lib/seo";
 
 const photo = (number: number) => `/images/suntar-photo-${number}.jpg`;
+
+const homeFaq = [
+  {
+    question: "What is Suntar Bhavan in Palitana?",
+    answer:
+      "Suntar Bhavan is a Jain dharamshala located on Hastgiri Road near Taleti in Palitana, Gujarat. It offers AC and non-AC rooms, a Jain Bhojanshala serving Navkarshi, lunch and Chovihar, a temple, free parking and other pilgrim-friendly facilities for yatris visiting the Shatrunjaya hills.",
+  },
+  {
+    question: "Where is Suntar Bhavan located in Palitana?",
+    answer:
+      "Suntar Bhavan is located at Hastgiri Road, Taleti, Palitana, Gujarat 364270, India — close to the base of the Shatrunjaya temple hills. It is easy to reach from Palitana town and convenient for yatris planning an early morning darshan.",
+  },
+  {
+    question: "Which is the best dharamshala in Palitana near Taleti?",
+    answer:
+      "Suntar Bhavan is a well-maintained Jain dharamshala near Taleti in Palitana offering clean rooms with attached bathrooms, Jain Bhojanshala, temple, free parking and luggage assistance — a practical choice for families, individual yatris and sanghs visiting Shatrunjaya.",
+  },
+  {
+    question: "Does Suntar Bhavan have AC rooms?",
+    answer:
+      "Yes. Suntar Bhavan offers both AC (deluxe) and non-AC (standard) rooms. Both categories include attached bathrooms and hot and cold water. Contact the property directly to check room availability for your travel dates.",
+  },
+  {
+    question: "Is Jain food available at Suntar Bhavan?",
+    answer:
+      "Yes. Suntar Bhavan has a Jain Bhojanshala that serves satvik meals at fixed timings: Navkarshi up to 9:15 AM, lunch from 12:00 PM to 1:15 PM, and Chovihar from 5:00 PM until sunset. Meals are available for a nominal per-plate contribution.",
+  },
+  {
+    question: "How do I book a room at Suntar Bhavan, Palitana?",
+    answer:
+      "You can enquire directly by calling +91 92824 52502 or by sending a WhatsApp message. Share your arrival date, number of guests and room preference. Do not send advance payments to unverified numbers.",
+  },
+  {
+    question: "Is Suntar Bhavan suitable during Paryushan and Chaturmas?",
+    answer:
+      "Yes. Suntar Bhavan welcomes yatris during Paryushan, Chaturmas, Kartik Purnima and other Jain festivals. Rooms fill quickly during these periods, so please enquire well in advance to confirm availability.",
+  },
+  {
+    question: "What facilities are available at Suntar Bhavan?",
+    answer:
+      "Suntar Bhavan provides AC and non-AC rooms with attached bathrooms, 24-hour hot and cold water, Jain Bhojanshala, an in-house temple, free parking, luggage assistance and a peaceful pilgrim environment.",
+  },
+];
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -56,7 +100,13 @@ export const Route = createFileRoute("/")({
               "@type": ["LodgingBusiness", "LocalBusiness"],
               "@id": businessId,
               name: "Suntar Bhavan",
-              alternateName: ["Suntar Bhavan Palitana", "સુંતર ભવન, પાલીતાણા"],
+              alternateName: [
+                "Suntar Bhavan Palitana",
+                "સુંતર ભવન, પાલીતાણા",
+                "सुंतर भवन पालीताना",
+                "Suntar Bhavan Jain Dharamshala",
+                "Suntar Bhavan Dharamshala Palitana",
+              ],
               url: siteUrl,
               image: `${siteUrl}/images/suntar-photo-3.jpg`,
               logo: `${siteUrl}/images/suntar-bhavan-mark.png`,
@@ -76,6 +126,11 @@ export const Route = createFileRoute("/")({
                 postalCode: "364270",
                 addressCountry: "IN",
               },
+              geo: {
+                "@type": "GeoCoordinates",
+                latitude: 21.5253,
+                longitude: 71.8231,
+              },
               hasMap:
                 "https://www.google.com/maps/search/?api=1&query=Hastgiri+Road+Taleti+Palitana+Gujarat+364270",
               areaServed: {
@@ -91,6 +146,8 @@ export const Route = createFileRoute("/")({
                 "Free parking",
                 "Hot and cold water",
               ].map((name) => ({ "@type": "LocationFeatureSpecification", name, value: true })),
+              additionalType: "https://schema.org/LodgingBusiness",
+              knowsLanguage: ["en", "hi", "gu"],
               contactPoint: {
                 "@type": "ContactPoint",
                 telephone: "+91-92824-52502",
@@ -120,6 +177,10 @@ export const Route = createFileRoute("/")({
             path: "/",
           }),
         ),
+      },
+      {
+        type: "application/ld+json",
+        children: JSON.stringify(faqSchema(homeFaq)),
       },
     ],
   }),
@@ -651,6 +712,47 @@ function Index() {
             </div>
           </div>
         </div>
+      </section>
+
+      <section className="local-intro-section">
+        <div className="section-shell local-intro-grid">
+          <div>
+            <p className="section-kicker">Plan your Palitana yatra</p>
+            <h2>Staying near Shatrunjaya — what every yatri should know.</h2>
+          </div>
+          <div className="prose-copy">
+            <p>
+              Palitana in Gujarat's Bhavnagar district is one of the holiest Jain pilgrimage
+              destinations in India. The sacred Shatrunjaya hills hold over 800 temples, and
+              thousands of yatris visit each year for darshan — especially during Paryushan,
+              Chaturmas, Kartik Purnima and other Jain festivals. Choosing the right dharamshala
+              near Taleti makes the pilgrimage smoother and more focused.
+            </p>
+            <p>
+              Suntar Bhavan is a Jain dharamshala on Hastgiri Road, close to the Taleti base of
+              Shatrunjaya. The property provides{" "}
+              <a href="/rooms">clean AC and non-AC rooms with attached bathrooms</a>,{" "}
+              <a href="/bhojanshala">fresh satvik Jain meals at the Bhojanshala</a>, a temple for
+              prayer, free parking and luggage assistance. Families, individual yatris and sanghs
+              looking for affordable accommodation in Palitana can confirm availability directly
+              by calling or sending a WhatsApp enquiry.
+            </p>
+            <p>
+              Whether you are visiting Palitana for the first time or returning for another
+              Shatrunjaya darshan, it helps to{" "}
+              <a href="/visit">confirm your stay and check directions</a> before travelling.
+              Room demand increases sharply during festival periods — early enquiry is recommended.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section className="section-shell">
+        <QuestionList
+          title="Common questions about staying in Palitana"
+          intro="Answers for yatris planning a stay at Suntar Bhavan near Shatrunjaya."
+          items={homeFaq}
+        />
       </section>
 
       <footer className="footer">

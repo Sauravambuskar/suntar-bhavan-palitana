@@ -10,6 +10,8 @@ import {
 } from "@tanstack/react-router";
 import type { ReactNode } from "react";
 
+import { siteNavigationSchema, siteUrl } from "@/lib/seo";
+
 import appCss from "../styles.css?url";
 
 function NotFoundComponent() {
@@ -94,6 +96,14 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       },
       { rel: "icon", href: "/images/suntar-bhavan-mark.png", type: "image/png" },
       { rel: "manifest", href: "/site.webmanifest" },
+      { rel: "alternate", hrefLang: "en-IN", href: siteUrl },
+      { rel: "alternate", hrefLang: "x-default", href: siteUrl },
+    ],
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify(siteNavigationSchema()),
+      },
     ],
   }),
   shellComponent: RootShell,

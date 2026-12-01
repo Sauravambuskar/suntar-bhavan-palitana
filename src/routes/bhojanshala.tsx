@@ -2,7 +2,40 @@ import { createFileRoute } from "@tanstack/react-router";
 import { Clock3, HeartHandshake, Leaf, UtensilsCrossed } from "lucide-react";
 
 import { PageShell, QuestionList, RelatedLinks, photo } from "@/components/site-page";
-import { breadcrumbSchema, seoHead, webPageSchema } from "@/lib/seo";
+import { breadcrumbSchema, businessId, faqSchema, seoHead, siteUrl, webPageSchema } from "@/lib/seo";
+
+const bhojanshalaFaq = [
+  {
+    question: "What meals are listed at the Bhojanshala?",
+    answer:
+      "The published schedule includes Navkarshi, lunch and Chovihar for yatris staying in Palitana.",
+  },
+  {
+    question: "What are the current published timings?",
+    answer:
+      "Navkarshi is listed up to 9:15 AM, lunch from 12:00 PM to 1:15 PM, and Chovihar from 5:00 PM until sunset.",
+  },
+  {
+    question: "Is the food prepared according to Jain principles?",
+    answer:
+      "Yes. The Bhojanshala serves simple satvik food prepared in keeping with Jain dietary principles.",
+  },
+  {
+    question: "Is there a contribution for meals?",
+    answer:
+      "Meals are offered for a nominal per-plate contribution. Ask the team for the current amount when you arrive or enquire.",
+  },
+  {
+    question: "Can meal timings change?",
+    answer:
+      "Yes. Service may vary with the season, local observance or current availability, and Chovihar naturally follows sunset.",
+  },
+  {
+    question: "How should I confirm meal service?",
+    answer:
+      "Use the verified phone or WhatsApp contact before travel, especially if you will arrive close to the end of a meal period.",
+  },
+];
 
 export const Route = createFileRoute("/bhojanshala")({
   head: () => ({
@@ -32,6 +65,85 @@ export const Route = createFileRoute("/bhojanshala")({
             path: "/bhojanshala",
           }),
         ),
+      },
+      {
+        type: "application/ld+json",
+        children: JSON.stringify(faqSchema(bhojanshalaFaq)),
+      },
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "FoodEstablishment",
+          name: "Suntar Bhavan Jain Bhojanshala",
+          description:
+            "Jain Bhojanshala serving satvik Navkarshi, lunch and Chovihar meals for yatris at Suntar Bhavan near Taleti, Palitana.",
+          url: `${siteUrl}/bhojanshala`,
+          servesCuisine: "Jain Satvik Vegetarian",
+          menu: `${siteUrl}/bhojanshala`,
+          priceRange: "₹",
+          address: {
+            "@type": "PostalAddress",
+            streetAddress: "Hastgiri Road, Taleti",
+            addressLocality: "Palitana",
+            addressRegion: "Gujarat",
+            postalCode: "364270",
+            addressCountry: "IN",
+          },
+          geo: {
+            "@type": "GeoCoordinates",
+            latitude: 21.5253,
+            longitude: 71.8231,
+          },
+          parentOrganization: { "@id": businessId },
+          openingHoursSpecification: [
+            {
+              "@type": "OpeningHoursSpecification",
+              dayOfWeek: [
+                "Monday",
+                "Tuesday",
+                "Wednesday",
+                "Thursday",
+                "Friday",
+                "Saturday",
+                "Sunday",
+              ],
+              opens: "07:00",
+              closes: "09:15",
+              description: "Navkarshi",
+            },
+            {
+              "@type": "OpeningHoursSpecification",
+              dayOfWeek: [
+                "Monday",
+                "Tuesday",
+                "Wednesday",
+                "Thursday",
+                "Friday",
+                "Saturday",
+                "Sunday",
+              ],
+              opens: "12:00",
+              closes: "13:15",
+              description: "Lunch",
+            },
+            {
+              "@type": "OpeningHoursSpecification",
+              dayOfWeek: [
+                "Monday",
+                "Tuesday",
+                "Wednesday",
+                "Thursday",
+                "Friday",
+                "Saturday",
+                "Sunday",
+              ],
+              opens: "17:00",
+              closes: "18:30",
+              description: "Chovihar",
+            },
+          ],
+        }),
       },
     ],
   }),
@@ -98,6 +210,15 @@ function BhojanshalaPage() {
             </p>
           </article>
           <article>
+            <h2>Jain food in Palitana near Shatrunjaya</h2>
+            <p>
+              Finding pure satvik Jain food in Palitana is an important part of the yatra.
+              Suntar Bhavan's Bhojanshala serves meals on-site so yatris do not need to search
+              for a Jain bhojanalaya nearby. The dining area is clean, simple and welcoming —
+              suitable for families, individual pilgrims and sanghs visiting from across India.
+            </p>
+          </article>
+          <article>
             <h2>Check current availability</h2>
             <p>
               Timings and meal availability may change with the season, local observance or the
@@ -109,38 +230,7 @@ function BhojanshalaPage() {
         <QuestionList
           title="Questions about the Jain Bhojanshala"
           intro="Use these published timings as a planning guide and confirm the day's service directly."
-          items={[
-            {
-              question: "What meals are listed at the Bhojanshala?",
-              answer:
-                "The published schedule includes Navkarshi, lunch and Chovihar for yatris staying in Palitana.",
-            },
-            {
-              question: "What are the current published timings?",
-              answer:
-                "Navkarshi is listed up to 9:15 AM, lunch from 12:00 PM to 1:15 PM, and Chovihar from 5:00 PM until sunset.",
-            },
-            {
-              question: "Is the food prepared according to Jain principles?",
-              answer:
-                "Yes. The Bhojanshala serves simple satvik food prepared in keeping with Jain dietary principles.",
-            },
-            {
-              question: "Is there a contribution for meals?",
-              answer:
-                "Meals are offered for a nominal per-plate contribution. Ask the team for the current amount when you arrive or enquire.",
-            },
-            {
-              question: "Can meal timings change?",
-              answer:
-                "Yes. Service may vary with the season, local observance or current availability, and Chovihar naturally follows sunset.",
-            },
-            {
-              question: "How should I confirm meal service?",
-              answer:
-                "Use the verified phone or WhatsApp contact before travel, especially if you will arrive close to the end of a meal period.",
-            },
-          ]}
+          items={bhojanshalaFaq}
         />
       </section>
       <RelatedLinks
